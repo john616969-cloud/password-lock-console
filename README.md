@@ -4,7 +4,7 @@
 
 iPhone 使用 Bluefy 打开 GitHub Pages 地址，点击“连接设备”并选择 BLE。电脑可以使用 Chrome 或 Edge，选择 BLE 或串口连接。
 
-BLE 支持 FFE0/FFE1 与 Nordic UART 透传服务，不按蓝牙名称筛选。当前实物使用 JDY-31B，用户已确认 BLE 连接成功。串口模式为 9600/8N1。
+BLE 支持 FFE0/FFE1 与 Nordic UART 透传服务，设备列表仅显示名称以 JDY 开头的设备。当前实物使用 JDY-31B，用户已确认 BLE 连接成功。串口模式为 9600/8N1。
 
 网页直接与附近设备通信，无服务器接口，不保存密码明文。设置项以页面实际支持功能为准。
 
