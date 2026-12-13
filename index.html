@@ -1,0 +1,428 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>门锁 · 控制台</title><style>:root{--bg:#eeedea;--paper:#fffefa;--ink:#292a2d;--muted:#6b6b70;--line:#e4e3df;--soft:#f3f2ee;--accent:#35363a;--danger:#a14036;font-size:16px;color-scheme:light}*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--bg);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif}button,input,select{font:inherit;color:inherit}button{cursor:pointer}button:disabled{opacity:.38;cursor:default}button,a,input,select{-webkit-tap-highlight-color:transparent}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #62636b;outline-offset:3px}svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}.symbols{position:absolute;width:0;height:0}h1,h2,p{margin:0}h1{font-size:28px;line-height:1.2;font-weight:650;letter-spacing:-.7px}h2{font-size:15px;font-weight:600}.shell{max-width:1060px;margin:42px auto;display:grid;grid-template-columns:166px 1fr;border:1px solid #fff9;border-radius:26px;background:#f8f7f3;box-shadow:0 12px 50px #24252a08;min-height:640px;overflow:hidden}aside{padding:30px 16px;background:#efeeea;display:flex;flex-direction:column;border-right:1px solid #e6e5e1}.brand{display:flex;gap:10px;align-items:center;color:inherit;text-decoration:none;padding:0 10px;font-size:19px;font-weight:650;line-height:1.2}.brandmark{width:33px;height:37px;display:grid;place-items:center;background:var(--accent);color:var(--paper);border-radius:11px}.brand-sub{display:block;color:var(--muted);font-size:11px;font-weight:400;margin-top:5px}nav{display:grid;gap:6px;margin-top:38px}.nav{border:0;background:transparent;display:flex;align-items:center;gap:10px;min-height:44px;padding:10px 14px;text-align:left;border-radius:12px;color:var(--muted)}.nav.active{color:var(--ink);background:var(--paper);box-shadow:0 2px 6px #00000005;font-weight:600}.nav:hover{background:#ffffff80}.sidebar-bottom{margin-top:auto;padding:20px 10px 0;font-size:11px;color:var(--muted)}.sidebar-bottom>span:last-child{display:block;margin:5px 0 0 12px}.dot{display:inline-block;width:6px;height:6px;background:#777980;border-radius:50%;vertical-align:middle;margin-right:6px}main{padding:0 32px;min-width:0}header{height:70px;display:flex;align-items:center;justify-content:space-between;font-size:12px;color:var(--muted);gap:10px}.connect{display:flex;align-items:center;gap:6px;background:var(--paper);border:1px solid var(--line);border-radius:20px;min-height:38px;padding:7px 13px;font-size:12px}.connect svg{width:17px;height:17px}.page-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 0 22px}.page-heading p{font-size:13px;color:var(--muted);margin-top:5px}.preview-label{font-size:11px;color:var(--muted);background:#eae9e5;border-radius:7px;padding:4px 8px;white-space:nowrap}.home-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:18px}.lock-panel{border:1px solid #e7e6e1;background:var(--paper);border-radius:22px;padding:20px 20px 0;overflow:hidden;display:flex;flex-direction:column}.panel-top{display:flex;justify-content:space-between;font-size:11px;color:var(--muted)}.muted{color:var(--muted)}.door-scene{height:160px;position:relative;display:grid;place-items:center;perspective:700px}.door-frame{width:72px;height:120px;border:4px solid #d5d4ce;border-bottom-width:2px;background:#c5c4bf;transform:rotateY(-18deg);box-shadow:9px 10px 18px -10px #72727660}.door{position:relative;width:100%;height:100%;background:#efeee8;border:1px solid #bdbcb6;transform-origin:left;transition:transform .4s ease}.door-line{position:absolute;inset:8px;border:1px solid #dcdad4}.door-hardware{position:absolute;right:5px;top:41px;width:11px;height:36px;border-radius:4px;background:#56565b}.key-light{height:2px;width:4px;margin:5px auto;background:#dbdae0}.handle{position:absolute;top:17px;right:3px;height:3px;width:19px;background:#8b8b92;border-radius:2px;box-shadow:0 1px 2px #202024}.keyhole{height:3px;width:2px;background:#c6c6ca;margin:15px auto}.floor-line{display:none}.is-open .door{transform:rotateY(-55deg)}.lock-description{text-align:center}.lock-description h2{font-size:27px;font-weight:600;letter-spacing:-.4px}.lock-description p{font-size:12px;color:var(--muted);margin-top:4px;min-height:18px}.actions{display:grid;grid-template-columns:1fr 76px;gap:8px;margin:21px 0 18px}.primary,.secondary{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;border-radius:13px;padding:10px 18px;border:1px solid transparent;font-size:14px}.primary{background:var(--accent);color:var(--paper)}.primary:hover{background:#1d1e22}.secondary{background:var(--soft);border-color:#e8e7e2}.secondary:not(:disabled):hover{background:#e8e7e3}.primary svg{width:17px;height:17px}.action-arrow{display:none}.panel-foot{display:flex;justify-content:space-between;gap:8px;margin:0 -20px;padding:14px 18px;background:#f7f6f2;border-top:1px solid #eeede7;font-size:11px;color:var(--muted);margin-top:auto}strong{font-weight:500;color:var(--ink);margin-left:3px}.right-column{display:flex;flex-direction:column;gap:16px}.recent,.quick{background:var(--paper);border:1px solid #e7e6e1;border-radius:20px;padding:15px 18px}.quick{order:-1}.section-title{display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:28px;margin-bottom:3px}.section-title h2{font-size:14px}.text-button{background:transparent;border:0;color:var(--muted);font-size:11px;min-height:36px;padding:5px 0}.text-button span{font-size:18px;margin-left:4px}.setting-link{width:100%;border:0;background:transparent;display:flex;align-items:center;justify-content:space-between;text-align:left;gap:8px;min-height:52px;padding:10px 0;font-size:14px}.setting-link+.setting-link{border-top:1px solid var(--line)}.setting-link>span:last-child{font-size:13px;color:var(--muted)}.setting-link b{margin-left:8px;font-size:19px;font-weight:400}.sub{display:block;font-size:11px;color:var(--muted);font-weight:400;margin-top:3px}.event{display:flex;align-items:center;gap:10px;padding:13px 0;border-bottom:1px solid var(--line)}.event:last-child{border-bottom:0}.event-icon{display:grid;place-items:center;width:30px;height:30px;flex-shrink:0;border-radius:10px;background:#f0efeb}.event-icon svg{width:15px;height:15px}.event.alarm .event-icon{background:#f5e8e3;color:var(--danger)}.event-title{font-size:13px}.event-detail{font-size:11px;margin-top:3px;color:var(--muted)}.event time{margin-left:auto;font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums}.filter-tabs{display:inline-flex;padding:3px;background:#e9e8e4;border-radius:11px;gap:3px;margin-bottom:16px}.filter-tabs button{border:0;background:transparent;border-radius:8px;min-height:38px;padding:7px 18px;font-size:13px}.filter-tabs .selected{background:var(--paper);box-shadow:0 1px 4px #0001}.history-list{padding:0 18px;background:var(--paper);border-radius:18px}.history-list .event{padding:16px 0}.settings-section{background:var(--paper);border:1px solid #e7e6e1;border-radius:18px;padding:14px 18px;margin-bottom:12px}.settings-section h2{font-size:12px;color:var(--muted);margin-bottom:4px}.form-row{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:51px;font-size:14px}.form-row+.form-row{border-top:1px solid var(--line)}.form-row select{background:var(--soft);border:0;border-radius:9px;padding:9px 10px;min-width:88px;min-height:40px;font-size:13px}input[type=checkbox]{appearance:none;position:relative;width:42px;height:26px;flex-shrink:0;border-radius:20px;background:#d5d4d0;cursor:pointer;margin:9px 0;transition:background .18s}input[type=checkbox]:after{content:"";position:absolute;width:22px;height:22px;left:2px;top:2px;border-radius:50%;background:#fff;box-shadow:0 1px 3px #0002;transition:transform .18s}input:checked{background:var(--accent)}input:checked:after{transform:translateX(16px)}.save-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:14px 0;font-size:11px;color:var(--muted)}footer{display:flex;justify-content:space-between;gap:8px;padding:20px 0;font-size:11px;color:var(--muted)}dialog{border:1px solid #ffffff80;border-radius:24px;padding:28px;width:min(380px,calc(100vw - 32px));background:var(--paper);color:var(--ink);box-shadow:0 24px 80px #292a2d26;max-height:calc(100dvh - 40px);overflow:auto}dialog::backdrop{background:#292a2d40;backdrop-filter:blur(4px)}.dialog-close{position:absolute;right:9px;top:9px;width:44px;height:44px;border:0;background:transparent;color:var(--muted);font-size:25px}dialog h2{font-size:21px;margin:12px 0 7px}dialog p{font-size:12px;color:var(--muted);margin-bottom:18px}dialog label{font-size:13px;display:block;margin-top:12px}dialog input:not([type=checkbox]){width:100%;display:block;min-height:46px;background:var(--soft);border:1px solid var(--line);border-radius:11px;padding:10px 12px;font-size:16px;letter-spacing:5px;margin:7px 0 12px}dialog .primary{width:100%;margin-top:10px}#dialog-content>.secondary{width:100%;margin-top:8px}.form-error{font-size:12px;color:var(--danger);min-height:18px}.demo-device{display:flex;gap:12px;align-items:center;background:var(--soft);border-radius:12px;padding:16px;margin-bottom:12px}.demo-device span{display:block;font-size:12px;color:var(--muted);margin-top:4px}#toast{position:fixed;bottom:26px;left:50%;transform:translate(-50%,10px);opacity:0;pointer-events:none;background:var(--ink);color:var(--paper);padding:11px 18px;border-radius:14px;font-size:13px;transition:opacity .2s,transform .2s;z-index:10;max-width:calc(100vw - 32px);width:max-content}#toast.show{opacity:1;transform:translate(-50%,0)}[hidden]{display:none!important}.small{font-size:12px;padding:8px 13px}#settings-form{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}#settings-form .settings-section:nth-child(3),.save-bar{grid-column:1/-1}
+@media(max-width:1100px){.shell{margin:24px;min-height:600px}}
+@media(max-width:760px){.shell{display:block;margin:0;border:0;border-radius:0;min-height:100dvh;box-shadow:none;background:var(--bg)}aside{position:absolute;top:0;left:0;padding:16px 18px;background:none;border:0}.brand{padding:0;font-size:17px}.brandmark{height:30px;width:29px;border-radius:9px}.brandmark svg{height:18px;width:18px}.brand-sub,.sidebar-bottom{display:none}nav{position:fixed;bottom:calc(10px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:min(330px,calc(100% - 32px));display:flex;gap:4px;justify-content:space-between;margin:0;padding:5px;border:1px solid #fff9;border-radius:25px;background:#fffefaed;box-shadow:0 3px 20px #20212612;backdrop-filter:blur(16px);z-index:5}.nav{flex:1;justify-content:center;gap:7px;padding:8px 10px;min-height:44px;border-radius:20px;font-size:12px}.nav svg{width:18px;height:18px}.nav.active{background:#e9e8e3;box-shadow:none}main{padding:0 18px 78px}header{height:64px;justify-content:flex-end}header>span{display:none}.connect{min-height:40px;font-size:12px;padding:8px 11px}.page-heading{padding:8px 0 16px}h1{font-size:26px}.page-heading p{font-size:12px;margin-top:4px}.home-grid{display:block}.lock-panel{display:grid;grid-template-columns:88px 1fr;column-gap:14px;border-radius:20px;padding:16px 18px 0}.panel-top{grid-column:1/-1;margin-bottom:12px}.door-scene{height:100px;grid-column:1;grid-row:2}.door-frame{height:89px;width:54px;border-width:3px}.door-line{inset:6px}.door-hardware{top:29px;right:4px;height:31px;width:9px}.handle{width:16px;top:15px}.key-light{margin-top:4px}.keyhole{margin-top:13px}.lock-description{grid-column:2;grid-row:2;text-align:left;align-self:center}.lock-description h2{font-size:27px}.lock-description p{font-size:12px}.actions{grid-column:1/-1;margin:14px 0 16px;grid-template-columns:1fr 90px}.panel-foot{grid-column:1/-1;margin:0 -18px;padding:12px 18px}.right-column{display:flex;gap:12px;margin-top:12px}.quick{padding:0;display:grid;grid-template-columns:1fr 1fr;border:0;background:transparent;gap:12px}.quick .section-title{display:none}.quick .setting-link{display:block;background:var(--paper);border:1px solid #e7e6e1;border-radius:16px;padding:12px 15px;min-height:68px;font-size:12px}.quick .setting-link>span{display:block}.quick .setting-link>span:last-child{font-size:15px;color:var(--ink);margin-top:3px}.recent{padding:10px 16px;border-radius:18px}.section-title h2{font-size:13px}.event{padding:10px 0}.event-title{font-size:13px}.event-detail{font-size:11px}.event-icon{width:28px;height:28px}.recent .event-detail{display:none}.text-button{min-height:44px}.section-title{margin:0}.event time{font-size:11px}footer{padding:14px 1px 0;font-size:10px}#settings-form{display:block}.settings-section{padding:10px 15px;margin-bottom:10px}.form-row{min-height:49px}.settings-section h2{font-size:12px}.form-row select{min-height:44px}.settings-section .setting-link{min-height:48px}.save-bar{margin:12px 0}.save-bar .primary{min-height:44px}.filter-tabs{display:flex}.filter-tabs button{flex:1;min-height:44px}.history-list{padding:0 14px}.history-list .event{padding:14px 0}#toast{bottom:88px}.small{min-height:44px}}
+@media(max-width:360px){main{padding-left:12px;padding-right:12px}aside{padding-left:12px}h1{font-size:24px}.panel-foot{font-size:10px}.event{gap:7px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}@media(prefers-reduced-transparency:reduce){nav{background:var(--paper);backdrop-filter:none}dialog::backdrop{backdrop-filter:none}}@media(prefers-contrast:more){:root{--muted:#44454a;--line:#88888c}.preview-label{color:var(--ink)}}
+
+.empty{padding:18px 0;color:var(--muted);font-size:13px}</style></head><body>
+<svg class="symbols" aria-hidden="true"><defs><symbol id="lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V6a4 4 0 0 1 8 0v4M12 14v3"/></symbol><symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol><symbol id="sliders" viewBox="0 0 24 24"><path d="M4 7h6m4 0h6M4 17h10m4 0h2"/><circle cx="12" cy="7" r="2"/><circle cx="16" cy="17" r="2"/></symbol><symbol id="bluetooth" viewBox="0 0 24 24"><path d="m7 7 10 10-5 4V3l5 4L7 17"/></symbol><symbol id="arrow" viewBox="0 0 24 24"><path d="M5 12h14m-5-5 5 5-5 5"/></symbol><symbol id="check" viewBox="0 0 24 24"><path d="m5 12 4 4 10-10"/></symbol></defs></svg>
+<div class="shell"><aside><a href="#home" class="brand"><span class="brandmark"><svg><use href="#lock"/></svg></span><span>门锁<span class="brand-sub">我的设备</span></span></a><nav aria-label="主导航"><button class="nav active" data-page="home"><svg><use href="#lock"/></svg>门锁</button><button class="nav" data-page="history"><svg><use href="#clock"/></svg>记录</button><button class="nav" data-page="settings"><svg><use href="#sliders"/></svg>设置</button></nav><div class="sidebar-bottom"><span class="dot"></span>蓝牙串口<span>SPP · BLE</span></div></aside>
+<main><header><span id="breadcrumb">我的设备</span><button class="connect" id="connect"><svg><use href="#bluetooth"/></svg><span id="connection">连接设备</span></button></header>
+<section id="home" class="page"><div class="page-heading"><div><h1>电子密码锁</h1><p>主门</p></div><span class="preview-label" id="mode-label">未连接</span></div><div class="home-grid"><article class="lock-panel"><div class="panel-top"><span><span class="dot" id="status-dot"></span><span id="status-caption">等待连接</span></span><span class="muted">无线串口</span></div><div class="door-scene" aria-hidden="true"><div class="door-frame"><div class="door"><div class="door-line"></div><div class="door-hardware"><div class="key-light"></div><div class="handle"></div><div class="keyhole"></div></div></div></div><span class="floor-line"></span></div><div class="lock-description" aria-live="polite"><h2 id="lock-title">未连接</h2><p id="lock-subtitle">连接后接收门锁状态</p></div><div class="actions"><button id="unlock" class="primary"><svg><use href="#lock"/></svg>开锁<svg class="action-arrow"><use href="#arrow"/></svg></button><button id="close" class="secondary" disabled>关锁</button></div><div class="panel-foot"><span>设备 <strong>蓝牙串口</strong></span><span id="last-seen">等待设备回报</span></div></article>
+<div class="right-column"><section class="recent"><div class="section-title"><h2>最近记录</h2><button class="text-button" data-go="history">查看全部 <span>›</span></button></div><div id="recent-events"></div></section><section class="quick"><div class="section-title"><h2>设备</h2></div><button class="setting-link" id="query"><span>刷新状态</span><span>查询 ›</span></button><button class="setting-link" data-go="settings"><span>蓝牙连接</span><span>设置 ›</span></button></section></div></div></section>
+<section id="history" class="page" hidden><div class="page-heading"><div><h1>操作记录</h1><p>开关锁与警告</p></div><button id="export" class="secondary small">导出记录</button></div><div class="filter-tabs" role="group" aria-label="记录筛选"><button class="selected" data-filter="all">全部</button><button data-filter="lock">开关锁</button><button data-filter="alarm">警告</button></div><div class="history-list" id="history-events"></div></section>
+<section id="settings" class="page" hidden><div class="page-heading"><div><h1>连接设备</h1><p>蓝牙串口</p></div></div><div class="settings-section"><h2>连接方式</h2><p class="sub">JDY-31：先在 Windows 蓝牙设置中配对，再选择对应串口。其他串口蓝牙模块同样可选，不按设备名称筛选。BLE 设备可选择 BLE 连接入口。</p></div><div class="settings-section"><h2>当前接口</h2><p class="sub">本板 JDY-31 接口只向手机发送事件；串口模式用于查看 E1～E9。网页远程开锁需要把模块 TXD 接到单片机接收脚，并增加固件接收命令功能。</p></div><div class="settings-section"><h2>设备参数</h2><p class="sub">密码、音量、舵机角度和锁定时间在门锁的设置菜单调整。</p></div></section><footer><span>电子密码锁</span><span>近距离连接与状态上报</span></footer></main></div>
+<dialog id="dialog"><form method="dialog"><button class="dialog-close" aria-label="关闭">×</button></form><div id="dialog-content"></div></dialog><div id="toast" role="status"></div><script>
+const $ = (selector) => document.querySelector(selector);
+
+// 网页不按设备名称筛选；只尝试常见的 BLE 串口透传服务。
+// JDY-23 常见为 FFE0/FFE1，实际名称显示由浏览器返回。
+const UART_PROFILES = [
+  { name: 'FFE0/FFE1', service: '0000ffe0-0000-1000-8000-00805f9b34fb', data: '0000ffe1-0000-1000-8000-00805f9b34fb' },
+  { name: 'Nordic UART', service: '6e400001-b5a3-f393-e0a9-e50e24dcca9e', write: '6e400002-b5a3-f393-e0a9-e50e24dcca9e', notify: '6e400003-b5a3-f393-e0a9-e50e24dcca9e' },
+];
+const OPTIONAL_SERVICES = UART_PROFILES.map((profile) => profile.service);
+const eventNames = {
+  1: '设备启动',
+  2: '开锁指令已执行',
+  3: '关锁指令已执行',
+  4: '密码错误',
+  5: '输入已锁定',
+  6: '密码已修改',
+  7: '存储故障',
+  8: '门开报警',
+  9: '初始密码已建立',
+};
+
+let device;
+let dataCharacteristic;
+let notifyCharacteristic;
+let serialPort;
+let serialReader;
+let transport = '';
+let buffer = '';
+let busy = false;
+let filter = 'all';
+let events = [];
+let pending = null;
+let replyTimer;
+
+function toast(message) {
+  $('#toast').textContent = message;
+  $('#toast').classList.add('show');
+  clearTimeout(toast.timer);
+  toast.timer = setTimeout(() => $('#toast').classList.remove('show'), 3500);
+}
+
+function go(id) {
+  document.querySelectorAll('.page').forEach((page) => {
+    page.hidden = page.id !== id;
+  });
+  document.querySelectorAll('.nav').forEach((button) => {
+    const active = button.dataset.page === id;
+    button.classList.toggle('active', active);
+    button.setAttribute('aria-current', active ? 'page' : 'false');
+  });
+  $('#breadcrumb').textContent = {
+    home: '我的设备',
+    history: '操作记录',
+    settings: '连接设置',
+  }[id];
+  window.scrollTo(0, 0);
+}
+
+document.querySelectorAll('[data-page], [data-go]').forEach((element) => {
+  element.onclick = () => go(element.dataset.page || element.dataset.go);
+});
+$('.brand').onclick = (event) => {
+  event.preventDefault();
+  go('home');
+};
+
+function render() {
+  function createRow(event) {
+    const row = document.createElement('div');
+    row.className = `event${event.type === 'alarm' ? ' alarm' : ''}`;
+    row.innerHTML = '<span class="event-icon"><svg><use href="#check"/></svg></span><div class="event-title"></div><time></time>';
+    row.querySelector('.event-title').textContent = event.title;
+    row.querySelector('time').textContent = event.time;
+    return row;
+  }
+
+  for (const [id, list] of [
+    ['recent-events', events.slice(0, 2)],
+    ['history-events', events.filter((event) => filter === 'all' || event.type === filter)],
+  ]) {
+    const target = $(`#${id}`);
+    target.replaceChildren(...list.map(createRow));
+    if (!list.length) {
+      const empty = document.createElement('p');
+      empty.className = 'empty';
+      empty.textContent = '暂无记录';
+      target.append(empty);
+    }
+  }
+}
+
+function log(title, type = 'lock') {
+  events.unshift({
+    title,
+    type,
+    time: new Date().toLocaleTimeString('zh-CN', { hour12: false }),
+  });
+  events = events.slice(0, 200);
+  render();
+}
+
+function controls() {
+  const connected = Boolean(dataCharacteristic || serialPort);
+  const ready = connected && !busy;
+  $('#unlock').disabled = $('#close').disabled = !ready;
+  $('#query').disabled = !ready;
+  $('#connection').textContent = connected ? '断开连接' : '连接设备';
+  $('#mode-label').textContent = connected ? (transport === 'serial' ? '串口已连接' : '已连接') : '未连接';
+}
+
+function showUnknown(title, subtitle) {
+  $('#lock-title').textContent = title;
+  $('#lock-subtitle').textContent = subtitle;
+  $('#status-caption').textContent = '状态未确认';
+  $('.lock-panel').classList.remove('is-open');
+}
+
+function disconnected() {
+  dataCharacteristic = null;
+  notifyCharacteristic = null;
+  transport = '';
+  buffer = '';
+  busy = false;
+  pending = null;
+  clearTimeout(replyTimer);
+  controls();
+  showUnknown('未连接', '连接后查询门锁状态');
+  $('#last-seen').textContent = '等待设备回报';
+  log('连接已断开');
+}
+
+function received(event) {
+  buffer += new TextDecoder().decode(event.target.value);
+  if (buffer.length > 512) buffer = buffer.slice(-512);
+
+  let end;
+  while ((end = buffer.indexOf('\n')) >= 0) {
+    const line = buffer.slice(0, end).trim();
+    buffer = buffer.slice(end + 1);
+    if (!/^E[1-9]$/.test(line)) continue;
+
+    const code = Number(line[1]);
+    log(eventNames[code], [4, 5, 7, 8].includes(code) ? 'alarm' : 'lock');
+    $('#last-seen').textContent = new Date().toLocaleTimeString('zh-CN', { hour12: false });
+
+    const replies = {
+      open: [2, 4, 5, 7],
+      close: [3, 5, 7],
+      query: [2, 3, 5, 7],
+    };
+    if (pending && replies[pending]?.includes(code)) {
+      pending = null;
+      clearTimeout(replyTimer);
+    }
+
+    if (code === 2 || code === 3) {
+      $('#lock-title').textContent = code === 2 ? '已开锁' : '已关锁';
+      $('#lock-subtitle').textContent = '设备指令状态';
+      $('#status-caption').textContent = eventNames[code];
+      $('.lock-panel').classList.toggle('is-open', code === 2);
+    } else if (code === 1) {
+      showUnknown('已连接', '设备已重启，请刷新状态');
+    } else if (code === 5) {
+      showUnknown('输入锁定', '等待门锁倒计时结束');
+    } else if (code === 7) {
+      showUnknown('存储故障', '检查门锁存储模块');
+    } else if (code === 8) {
+      $('#lock-subtitle').textContent = '门开报警';
+    } else if (code === 4) {
+      toast('密码错误');
+    }
+    controls();
+  }
+}
+
+async function send(text, kind) {
+  if ((!dataCharacteristic && !serialPort) || busy) return;
+  const characteristic = dataCharacteristic;
+  const port = serialPort;
+  busy = true;
+  pending = kind;
+  controls();
+
+  try {
+    const bytes = new TextEncoder().encode(text);
+    if (port) {
+      if (serialPort !== port) throw new Error('串口已断开');
+      const writer = port.writable.getWriter();
+      try { await writer.write(bytes); } finally { writer.releaseLock(); }
+    } else {
+      if (dataCharacteristic !== characteristic) throw new Error('蓝牙已断开');
+      if (characteristic.properties.write) await characteristic.writeValueWithResponse(bytes);
+      else await characteristic.writeValueWithoutResponse(bytes);
+    }
+
+    toast('指令已发送');
+    clearTimeout(replyTimer);
+    replyTimer = setTimeout(() => { pending = null; }, 2000);
+  } catch (error) {
+    pending = null;
+    toast(error.message);
+  } finally {
+    busy = false;
+    controls();
+  }
+}
+
+async function connectBle() {
+  if (device?.gatt.connected) {
+    device.gatt.disconnect();
+    return;
+  }
+  if (!window.isSecureContext) {
+    toast('请通过 HTTPS 或 localhost 打开');
+    return;
+  }
+  if (!navigator.bluetooth) {
+    toast('请使用支持 Web Bluetooth 的安卓 Chrome 或电脑 Chrome / Edge');
+    return;
+  }
+
+  $('#connect').disabled = true;
+  let stage = '选择设备';
+  try {
+    device = await navigator.bluetooth.requestDevice({
+      acceptAllDevices: true,
+      optionalServices: OPTIONAL_SERVICES,
+    });
+    device.addEventListener('gattserverdisconnected', disconnected);
+
+    stage = '建立 BLE 连接';
+    const server = await device.gatt.connect();
+    let service;
+    let characteristic;
+    let incoming;
+    stage = '查找串口服务';
+    for (const profile of UART_PROFILES) {
+      try {
+        service = await server.getPrimaryService(profile.service);
+        const characteristics = await service.getCharacteristics();
+        const byData = profile.data && characteristics.find((item) => item.uuid === profile.data);
+        const byWrite = profile.write && characteristics.find((item) => item.uuid === profile.write);
+        characteristic = byWrite || byData || characteristics.find((item) => item.properties.write || item.properties.writeWithoutResponse);
+        incoming = (profile.notify && characteristics.find((item) => item.uuid === profile.notify))
+          || byData
+          || characteristics.find((item) => item.properties.notify || item.properties.indicate);
+        if (characteristic && incoming) break;
+      } catch (_) {
+        service = characteristic = incoming = null;
+      }
+    }
+    if (!characteristic || !incoming) {
+      throw new Error('未找到可用的 BLE 串口服务');
+    }
+    if (!incoming.properties.notify && !incoming.properties.indicate) {
+      throw new Error('蓝牙数据特征不支持通知');
+    }
+    if (!characteristic.properties.write && !characteristic.properties.writeWithoutResponse) {
+      throw new Error('蓝牙数据特征不支持写入');
+    }
+
+    stage = '开启数据通知';
+    incoming.addEventListener('characteristicvaluechanged', received);
+    await incoming.startNotifications();
+    dataCharacteristic = characteristic;
+    notifyCharacteristic = incoming;
+    transport = 'ble';
+    buffer = '';
+    showUnknown('已连接', '正在查询门锁状态');
+    controls();
+    log(`蓝牙已连接 · ${device.name || 'BLE 设备'}`);
+    await send('@?\n', 'query');
+  } catch (error) {
+    if (device?.gatt.connected) device.gatt.disconnect();
+    dataCharacteristic = null;
+    controls();
+    const detail = error.name === 'NotFoundError' ? '已取消选择设备' : error.message;
+    toast(`${stage}失败：${detail}`);
+  } finally {
+    $('#connect').disabled = false;
+  }
+}
+
+async function connectSerial() {
+  if (!window.isSecureContext || !navigator.serial) {
+    toast('此浏览器不支持网页串口，请用 Edge/Chrome 并通过 localhost 打开');
+    return;
+  }
+  try {
+    const port = await navigator.serial.requestPort();
+    await port.open({ baudRate: 9600, dataBits: 8, stopBits: 1, parity: 'none', flowControl: 'none' });
+    serialPort = port;
+    transport = 'serial';
+    buffer = '';
+    showUnknown('已连接', 'JDY-31串口已连接，等待门锁事件');
+    $('#status-caption').textContent = '串口已连接';
+    $('#last-seen').textContent = '等待设备回报';
+    controls();
+    log('串口已连接 · 9600/8N1 · JDY-31 双向控制');
+    void readSerial(port);
+    void send('@?\n', 'query');
+  } catch (error) {
+    if (error.name !== 'NotFoundError') toast(`串口连接失败：${error.message}`);
+  }
+}
+
+async function readSerial(port) {
+  const decoder = new TextDecoder();
+  while (serialPort === port && port.readable) {
+    const reader = port.readable.getReader();
+    serialReader = reader;
+    try {
+      while (true) {
+        const { value, done } = await reader.read();
+        if (done) break;
+        if (value) {
+          const text = decoder.decode(value, { stream: true });
+          const bytes = new TextEncoder().encode(text);
+          received({ target: { value: new DataView(bytes.buffer) } });
+        }
+      }
+    } catch (error) {
+      if (serialPort === port) toast(`串口读取结束：${error.message}`);
+    } finally {
+      reader.releaseLock();
+      if (serialReader === reader) serialReader = null;
+    }
+  }
+  if (serialPort === port) {
+    serialPort = null;
+    transport = '';
+    controls();
+    showUnknown('未连接', '连接后接收门锁事件');
+    log('串口已断开');
+  }
+}
+
+async function disconnectCurrent() {
+  if (serialPort) {
+    const port = serialPort;
+    serialPort = null;
+    try { await serialReader?.cancel(); } catch (_) {}
+    try { await port.close(); } catch (_) {}
+    transport = '';
+    controls();
+    showUnknown('未连接', '连接后接收门锁事件');
+    log('串口已断开');
+    return;
+  }
+  if (device?.gatt.connected) device.gatt.disconnect();
+}
+
+function connect() {
+  if (dataCharacteristic || serialPort || device?.gatt.connected) {
+    void disconnectCurrent();
+    return;
+  }
+  $('#dialog-content').innerHTML = '<h2>选择连接方式</h2><p>按模块的通信方式选择；设备名称不做筛选。</p><button id="choose-serial" class="primary">经典蓝牙串口 · JDY-31</button><button id="choose-ble" class="secondary">BLE 串口设备</button>';
+  $('#dialog').showModal();
+  $('#choose-serial').onclick = () => { $('#dialog').close(); void connectSerial(); };
+  $('#choose-ble').onclick = () => { $('#dialog').close(); void connectBle(); };
+}
+
+$('#connect').onclick = connect;
+$('#query').onclick = () => send('@?\n', 'query');
+$('#close').onclick = () => send('@B\n', 'close');
+
+$('#unlock').onclick = () => {
+  $('#dialog-content').innerHTML = '<h2>输入开锁密码</h2><p>6 位数字</p><form id="unlock-form"><label for="code">密码</label><input id="code" type="password" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" required autocomplete="off"><button class="primary">确认开锁</button></form>';
+  $('#dialog').showModal();
+  $('#code').focus();
+  $('#unlock-form').onsubmit = (event) => {
+    event.preventDefault();
+    const password = $('#code').value;
+    if (!/^\d{6}$/.test(password)) return;
+    $('#code').value = '';
+    $('#dialog').close();
+    send(`@${password}\n`, 'open');
+  };
+};
+
+$('#dialog').addEventListener('close', () => $('#dialog-content').replaceChildren());
+
+document.querySelectorAll('[data-filter]').forEach((button) => {
+  button.onclick = () => {
+    filter = button.dataset.filter;
+    document.querySelectorAll('[data-filter]').forEach((tab) => {
+      tab.classList.toggle('selected', tab === button);
+    });
+    render();
+  };
+});
+
+$('#export').onclick = () => {
+  const csv = '\ufeff时间,事件\n' + events.map((event) => `${event.time},${event.title}`).join('\n');
+  const url = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = '门锁记录.csv';
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+};
+
+render();
+controls();
+
+</script></body></html>
+
+
+
+
+
