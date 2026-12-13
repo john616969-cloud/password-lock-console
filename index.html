@@ -12,11 +12,11 @@
 <section id="home" class="page"><div class="page-heading"><div><h1>电子密码锁</h1><p>主门</p></div><span class="preview-label" id="mode-label">未连接</span></div><div class="home-grid"><article class="lock-panel"><div class="panel-top"><span><span class="dot" id="status-dot"></span><span id="status-caption">等待连接</span></span><span class="muted">无线串口</span></div><div class="door-scene" aria-hidden="true"><div class="door-frame"><div class="door"><div class="door-line"></div><div class="door-hardware"><div class="key-light"></div><div class="handle"></div><div class="keyhole"></div></div></div></div><span class="floor-line"></span></div><div class="lock-description" aria-live="polite"><h2 id="lock-title">未连接</h2><p id="lock-subtitle">连接后接收门锁状态</p></div><div class="actions"><button id="unlock" class="primary"><svg><use href="#lock"/></svg>开锁<svg class="action-arrow"><use href="#arrow"/></svg></button><button id="close" class="secondary" disabled>关锁</button></div><div class="panel-foot"><span>设备 <strong>蓝牙串口</strong></span><span id="last-seen">等待设备回报</span></div></article>
 <div class="right-column"><section class="recent"><div class="section-title"><h2>最近记录</h2><button class="text-button" data-go="history">查看全部 <span>›</span></button></div><div id="recent-events"></div></section><section class="quick"><div class="section-title"><h2>设备</h2></div><button class="setting-link" id="query"><span>刷新状态</span><span>查询 ›</span></button><button class="setting-link" data-go="settings"><span>蓝牙连接</span><span>设置 ›</span></button></section></div></div></section>
 <section id="history" class="page" hidden><div class="page-heading"><div><h1>操作记录</h1><p>开关锁与警告</p></div><button id="export" class="secondary small">导出记录</button></div><div class="filter-tabs" role="group" aria-label="记录筛选"><button class="selected" data-filter="all">全部</button><button data-filter="lock">开关锁</button><button data-filter="alarm">警告</button></div><div class="history-list" id="history-events"></div></section>
-<section id="settings" class="page" hidden><div class="page-heading"><div><h1>连接设备</h1><p>蓝牙串口</p></div></div><div class="settings-section"><h2>连接方式</h2><p class="sub">JDY-31：先在 Windows 蓝牙设置中配对，再选择对应串口。其他串口蓝牙模块同样可选，不按设备名称筛选。BLE 设备可选择 BLE 连接入口。</p></div><div class="settings-section"><h2>当前接口</h2><p class="sub">本板 JDY-31 接口只向手机发送事件；串口模式用于查看 E1～E9。网页远程开锁需要把模块 TXD 接到单片机接收脚，并增加固件接收命令功能。</p></div><div class="settings-section"><h2>设备参数</h2><p class="sub">密码、音量、舵机角度和锁定时间在门锁的设置菜单调整。</p></div></section><footer><span>电子密码锁</span><span>近距离连接与状态上报</span></footer></main></div>
+<section id="settings" class="page" hidden><div class="page-heading"><div><h1>连接设备</h1><p>蓝牙串口</p></div></div><div class="settings-section"><h2>连接方式</h2><p class="sub">JDY-31B 选择 BLE，列表仅显示名称以 JDY 开头的设备。经典蓝牙串口需先在 Windows 中配对，再选择对应串口。</p></div><div class="settings-section"><h2>当前接口</h2><p class="sub">支持密码开锁、关锁和状态查询，设备执行后回报状态。串口参数为 9600 / 8N1。</p></div><div class="settings-section"><h2>设备参数</h2><p class="sub">密码、音量、舵机角度和锁定时间在门锁的设置菜单调整。</p></div></section><footer><span>电子密码锁</span><span>近距离连接与状态上报</span></footer></main></div>
 <dialog id="dialog"><form method="dialog"><button class="dialog-close" aria-label="关闭">×</button></form><div id="dialog-content"></div></dialog><div id="toast" role="status"></div><script>
 const $ = (selector) => document.querySelector(selector);
 
-// 网页不按设备名称筛选；只尝试常见的 BLE 串口透传服务。
+// BLE 设备选择器仅显示名称以 JDY 开头的设备。
 // JDY-23 常见为 FFE0/FFE1，实际名称显示由浏览器返回。
 const UART_PROFILES = [
   { name: 'FFE0/FFE1', service: '0000ffe0-0000-1000-8000-00805f9b34fb', data: '0000ffe1-0000-1000-8000-00805f9b34fb' },
@@ -239,7 +239,7 @@ async function connectBle() {
   let stage = '选择设备';
   try {
     device = await navigator.bluetooth.requestDevice({
-      acceptAllDevices: true,
+      filters: [{ namePrefix: 'JDY' }],
       optionalServices: OPTIONAL_SERVICES,
     });
     device.addEventListener('gattserverdisconnected', disconnected);
@@ -371,7 +371,7 @@ function connect() {
     void disconnectCurrent();
     return;
   }
-  $('#dialog-content').innerHTML = '<h2>选择连接方式</h2><p>按模块的通信方式选择；设备名称不做筛选。</p><button id="choose-serial" class="primary">经典蓝牙串口 · JDY-31</button><button id="choose-ble" class="secondary">BLE 串口设备</button>';
+  $('#dialog-content').innerHTML = '<h2>选择连接方式</h2><p>BLE 列表仅显示 JDY 设备。</p><button id="choose-serial" class="primary">经典蓝牙串口 · JDY-31</button><button id="choose-ble" class="secondary">BLE · JDY 设备</button>';
   $('#dialog').showModal();
   $('#choose-serial').onclick = () => { $('#dialog').close(); void connectSerial(); };
   $('#choose-ble').onclick = () => { $('#dialog').close(); void connectBle(); };
